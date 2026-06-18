@@ -1,0 +1,8 @@
+{
+  "name": "涂兰朵 Turandot Art & Tech Portfolio",
+  "description": "涂兰朵（Turandot）的艺术与科技跨界作品集网站。融入酸性美学设计、动态霓虹特效、粗粝排版与交互式滚动，配合 experimental AI art-tech oracle，彰显数字媒体与实验艺术的跨界先锋感。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

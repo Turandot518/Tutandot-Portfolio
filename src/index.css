@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-acid-green: #CCFF00;
+  --color-acid-yellow: #CCFF00;
+  --color-neon-pink: #ff007f;
+  --color-neon-purple: #9d00ff;
+  --color-neon-blue: #00f0ff;
+  --color-dark-bg: #0A0A0A;
+  --color-dark-card: #121212;
+}
+
+/* Custom styles for Acid Portfolio */
+@layer base {
+  body {
+    background-color: var(--color-dark-bg);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  /* Custom Selection */
+  ::selection {
+    background-color: #CCFF00;
+    color: #000000;
+  }
+}
+
+/* Gritty overlay noise */
+.grit-noise {
+  background-image: radial-gradient(rgba(204, 255, 0, 0.1) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* High contrast kinetic marquee */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Fluid Liquid Chrome text effect */
+.chrome-text {
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #8e9eab 30%,
+    var(--color-neon-blue) 45%,
+    #ffffff 50%,
+    #CCFF00 75%,
+    #000000 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 5px rgba(204, 255, 0, 0.3));
+}
+
+/* Acid Glitch Line Grid background */
+.acid-grid {
+  background-size: 45px 45px;
+  background-image: 
+    linear-gradient(to right, rgba(204, 255, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(204, 255, 0, 0.05) 1px, transparent 1px);
+}
+
+/* Cyber glitch keyframes */
+@keyframes glitch {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: skew(1.2deg);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: skew(-2.5deg);
+  }
+  40% {
+    clip-path: inset(25% 0 58% 0);
+    transform: skew(2.5deg);
+  }
+  60% {
+    clip-path: inset(80% 0 5% 0);
+    transform: skew(-1.3deg);
+  }
+  100% {
+    clip-path: inset(50% 0 43% 0);
+    transform: skew(0deg);
+  }
+}
+
+.glitch-hover:hover .glitch-target {
+  animation: glitch 1.5s infinite linear alternate-reverse;
+}
+
+/* Glow effects in CCFF00 accent */
+.glow-green {
+  box-shadow: 0 0 20px rgba(204, 255, 0, 0.45), inset 0 0 10px rgba(204, 255, 0, 0.15);
+}
+.glow-pink {
+  box-shadow: 0 0 20px rgba(255, 0, 127, 0.35);
+}
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+}
+.text-glow-green {
+  text-shadow: 0 0 12px rgba(204, 255, 0, 0.85);
+}
+.text-glow-pink {
+  text-shadow: 0 0 12px rgba(255, 0, 127, 0.8);
+}
+.text-glow-purple {
+  text-shadow: 0 0 12px rgba(157, 0, 255, 0.8);
+}
+.text-glow-blue {
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #CCFF00;
+  border-radius: 0px;
+  border: 2px solid #0A0A0A;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* CRT scanlines effect */
+.crt-effect {
+  position: relative;
+}
+.crt-effect::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), linear-gradient(90deg, rgba(204, 255, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 2;
+  background-size: 100% 4px, 8px 100%;
+  pointer-events: none;
+}
