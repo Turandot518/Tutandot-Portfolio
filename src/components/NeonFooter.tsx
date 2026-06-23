@@ -1,12 +1,19 @@
-import { useState, useEffect } from "react";
-import { Mail, Github, Compass, Copyright, Check, Copy } from "lucide-react";
+import { useState } from "react";
+import { Mail, Github, Compass, Copyright, Check, Copy, Phone, Globe, Sparkles } from "lucide-react";
+import { ContactData } from "../types";
 
-export default function NeonFooter() {
+interface NeonFooterProps {
+  contact: ContactData;
+  isAdmin: boolean;
+  onTriggerEdit: (tab: string) => void;
+  onUpdateContact?: (updatedContact: ContactData) => void;
+}
+
+export default function NeonFooter({ contact, isAdmin, onTriggerEdit, onUpdateContact }: NeonFooterProps) {
   const [copied, setCopied] = useState(false);
-  const email = "turandot518@gmail.com";
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
+    navigator.clipboard.writeText(contact.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -19,24 +26,36 @@ export default function NeonFooter() {
       <div className="max-w-7xl mx-auto relative z-10 flex flex-col gap-12">
         
         {/* Gritty Typography Banner */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b-2 border-acid-green pb-12 gap-8">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b-2 border-acid-green pb-12 gap-8 relative">
           <div>
             <span className="font-mono text-xs text-acid-green tracking-widest block font-bold uppercase mb-2">
-              [COMMERCIAL_AND_ACADEMIC_COLLABORATION] // 先锋跨界共创
+              先锋跨界共创与媒介叙事
             </span>
             <h3 className="font-display text-4xl md:text-5xl font-black uppercase text-white tracking-tighter -skew-x-12">
-              DISRUPT THE PARADIGM
+              重构媒介技术范式
             </h3>
             <p className="font-mono text-xs text-slate-300 uppercase mt-1 font-bold">
-              Let's craft the anomalous ecosystem of digital materialities.
+              共同构建数字物理媒介与思辨设计生态。
             </p>
+
+            {isAdmin && (
+              <div className="mt-4">
+                <button
+                  onClick={() => onTriggerEdit("contact")}
+                  className="px-3 py-1.5 bg-[#121212] hover:bg-acid-green text-acid-green hover:text-black border border-acid-green text-[10px] font-bold uppercase flex items-center gap-1.5 transition-all"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  编辑联系方式参数
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Quick Copyable Email Terminal with solid border */}
           <div className="bg-[#121212] border-2 border-acid-green p-5 rounded-none flex flex-col md:flex-row items-start md:items-center gap-4 w-full lg:w-auto font-mono text-xs shadow-none">
             <div>
-              <p className="text-acid-green text-[10px] uppercase font-black">EMAIL_TRANSCEIVER</p>
-              <p className="text-white font-black">{email}</p>
+              <p className="text-acid-green text-[10px] uppercase font-black">电子邮箱收发枢纽</p>
+              <p className="text-white font-black">{contact.email}</p>
             </div>
             
             <button
@@ -50,92 +69,29 @@ export default function NeonFooter() {
               {copied ? (
                 <>
                   <Check className="w-4 h-4" />
-                  COPIED // 复制成功
+                  复制成功
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  COPY_ADDR // 复制邮箱
+                  复制邮箱地址
                 </>
               )}
             </button>
           </div>
         </div>
 
-        {/* Dynamic lower grid details */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 font-mono text-xs text-slate-300">
-          
-          <div className="space-y-4">
-            <span className="text-acid-green font-extrabold uppercase tracking-wide block">
-              [THEORY_STACKS]
-            </span>
-            <ul className="space-y-1.5 text-slate-300">
-              <li>↳ Post-humanism (后人类主义)</li>
-              <li>↳ Actor-Network Theory (行动者网络理论)</li>
-              <li>↳ Speculative Realism (思辨实在论)</li>
-              <li>↳ Machine Animism (机器万物有灵)</li>
-            </ul>
-          </div>
 
-          <div className="space-y-4">
-            <span className="text-acid-green font-extrabold uppercase tracking-wide block">
-              [HARDWARE_ECO]
-            </span>
-            <ul className="space-y-1.5 text-slate-300">
-              <li>↳ EEG Scanning Transceivers</li>
-              <li>↳ Biosensing Electrode arrays</li>
-              <li>↳ Arduino / Teensy compute</li>
-              <li>↳ Laser & Spatial projection</li>
-            </ul>
-          </div>
-
-          <div className="space-y-4">
-            <span className="text-acid-green font-extrabold uppercase tracking-wide block">
-              [ONLINE_TRACE]
-            </span>
-            <div className="flex flex-col gap-3">
-              <a 
-                href={`mailto:${email}`}
-                className="flex items-center gap-2 hover:text-white transition-colors text-slate-200 font-semibold"
-              >
-                <Mail className="w-4 h-4 text-acid-green" />
-                Gmail : {email}
-              </a>
-              <a 
-                href="https://github.com/turandot518" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="flex items-center gap-2 hover:text-white transition-colors text-slate-200 font-semibold"
-              >
-                <Github className="w-4 h-4 text-acid-green" />
-                GitHub : /turandot518
-              </a>
-            </div>
-          </div>
-
-          {/* Slogan */}
-          <div className="flex flex-col justify-between">
-            <div>
-              <span className="text-acid-green font-extrabold uppercase tracking-wide block mb-2">
-                [COGNITIVE_GRID]
-              </span>
-              <p className="text-[10px] text-slate-400 leading-relaxed uppercase font-semibold">
-                Every code mutation holds biological material decay. Reconstructing interfaces since the silicon age.
-              </p>
-            </div>
-          </div>
-
-        </div>
 
         {/* Copyright and system parameters */}
         <div className="border-t-2 border-acid-green pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-mono text-slate-400 font-semibold">
           <div className="flex items-center gap-1">
             <Copyright className="w-3.5 h-3.5" />
-            <span>2026 TURANDOT // 涂兰朵 PORTFOLIO. ALL CODES SPECS MUTABLE.</span>
+            <span>© 2026 涂兰朵 媒介实证与设计。版权所有。</span>
           </div>
           <div className="flex justify-center items-center gap-4">
-            <span className="text-glow-green text-acid-green font-black">● SYSTEM ONLINE</span>
-            <span>SECURE GATEWAY</span>
+            <span className="text-glow-green text-acid-green font-black">● 系统运行就绪</span>
+            <span>安全加密通道</span>
           </div>
         </div>
 

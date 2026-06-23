@@ -220,11 +220,11 @@ export default function AcidHero() {
             Explore Projects [学研索引]
           </a>
           <a
-            href="#oracle-section"
+            href="#contact-section"
             className="flex items-center gap-2 px-8 py-3.5 bg-black text-white border-2 border-white/60 transition-all duration-300 transform hover:-translate-y-1 hover:-skew-x-12 hover:bg-white hover:text-black hover:border-white text-xs md:text-sm tracking-widest uppercase font-black"
           >
             <Radio className="w-4 h-4 animate-pulse" />
-            Art-Tech Oracle [概念发生]
+            Connect / Co-create [建立连接]
           </a>
         </div>
       </motion.div>

@@ -4,6 +4,8 @@ import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import * as dotenv from "dotenv";
+import * as fs from "fs";
+import { DEFAULT_PORTFOLIO } from "./src/data/defaultPortfolio";
 
 dotenv.config();
 
@@ -20,8 +22,22 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  // Middleware
-  app.use(express.json());
+  // Use higher express limits for base64 image uploads
+  app.use(express.json({ limit: "50mb" }));
+  app.use(express.urlencoded({ limit: "50mb", extended: true }));
+
+  // Synchronously ensure uploads and data dirs exist
+  const uploadsDir = path.join(process.cwd(), "uploads");
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+  app.use("/uploads", express.static(uploadsDir));
+
+  const dbPath = path.join(process.cwd(), "src", "data", "db.json");
+  const dbDir = path.dirname(dbPath);
+  if (!fs.existsSync(dbDir)) {
+    fs.mkdirSync(dbDir, { recursive: true });
+  }
 
   // Lazy initialization of Gemini API
   let aiClient: GoogleGenAI | null = null;
@@ -47,6 +63,76 @@ async function startServer() {
   // Express API health check
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok", time: new Date() });
+  });
+
+  // Get portfolio data (fallback to default if file does not exist)
+  app.get("/api/portfolio-data", (req, res) => {
+    try {
+      if (fs.existsSync(dbPath)) {
+        const raw = fs.readFileSync(dbPath, "utf8");
+        return res.json(JSON.parse(raw));
+      } else {
+        fs.writeFileSync(dbPath, JSON.stringify(DEFAULT_PORTFOLIO, null, 2), "utf8");
+        return res.json(DEFAULT_PORTFOLIO);
+      }
+    } catch (err: any) {
+      console.error("Failed to read database schema", err);
+      return res.status(500).json({ error: "Failed to read database", details: err.message });
+    }
+  });
+
+  // Save portfolio data with tldcooest validation
+  app.post("/api/portfolio-data", (req, res) => {
+    const { password, data } = req.body;
+    if (password !== "tldcooest") {
+      return res.status(401).json({ error: "Unauthorized: Incorrect passcode" });
+    }
+    if (!data) {
+      return res.status(400).json({ error: "Missing dataset payload" });
+    }
+
+    try {
+      fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), "utf8");
+      return res.json({ success: true, message: "Portfolio parameters updated successfully on server." });
+    } catch (err: any) {
+      console.error("Failed to write database schema", err);
+      return res.status(500).json({ error: "Failed to save portfolio configuration", details: err.message });
+    }
+  });
+
+  // Upload an image via Base64 with tldcooest protection
+  app.post("/api/upload-image", (req, res) => {
+    const { password, base64Data, fileName } = req.body;
+    if (password !== "tldcooest") {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+    if (!base64Data || !fileName) {
+      return res.status(400).json({ error: "Missing base64Data or fileName parameters" });
+    }
+
+    try {
+      const matches = base64Data.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+      let fileBuffer: Buffer;
+      let cleanFileName = fileName.replace(/[^a-zA-Z0-9\.\-_]/g, "_");
+      
+      if (matches && matches.length === 3) {
+        fileBuffer = Buffer.from(matches[2], "base64");
+      } else {
+        fileBuffer = Buffer.from(base64Data, "base64");
+      }
+
+      const uniqueName = `upload_${Date.now()}_${cleanFileName}`;
+      const destPath = path.join(uploadsDir, uniqueName);
+      
+      fs.writeFileSync(destPath, fileBuffer);
+      return res.json({ 
+        success: true, 
+        url: `/uploads/${uniqueName}` 
+      });
+    } catch (err: any) {
+      console.error("Failed handling asset upload on backend", err);
+      return res.status(500).json({ error: "Failed to write raw image asset", details: err.message });
+    }
   });
 
   // Conceptual Art Oracle backed by Gemini API
